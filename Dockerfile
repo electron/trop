@@ -1,7 +1,7 @@
 # Image for ionic (electron/ionic-kit templates/Dockerfile.node, Node 24 to
 # match package.json engines and .nvmrc).
 
-FROM node:24-alpine AS build
+FROM node:24.24.0-alpine AS build
 WORKDIR /app
 # git: the postinstall (scripts/ensure-build-tools.js) fetches
 # electron/build-tools at package.json `buildTools.sha` into .build-tools/.
@@ -21,7 +21,7 @@ RUN yarn build
 # entrypoint and build-tools' .patches merge driver - and nothing else. No
 # trop server code or dependencies, no credentials. Kept ahead of the server
 # stage so a plain `docker build` still builds the server.
-FROM node:24-alpine AS sandbox
+FROM node:24.24.0-alpine AS sandbox
 WORKDIR /app
 # git: applies the patches. tini: see the server stage's ENTRYPOINT.
 RUN apk add --no-cache git tini
@@ -39,7 +39,7 @@ ENTRYPOINT ["/sbin/tini", "--"]
 CMD ["node", "/app/sandbox/entrypoint.js"]
 
 # The server image (the default target).
-FROM node:24-alpine
+FROM node:24.24.0-alpine
 WORKDIR /app
 # Keep corepack's yarn download in the image so `yarn probot run` doesn't
 # fetch it again into $HOME on every pod start.
